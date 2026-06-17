@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result</title>
+    <link rel="stylesheet" href =" {{url_for("static",filename="style.css")}}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="card custom-card">
+    <div class="card-body text-center">
+
+        <h2>{{ name }}</h2>
+
+        <hr>
+
+        <h5>Math : {{ maths }}</h5>
+        <h5>Science : {{ science }}</h5>
+        <h5>English : {{ english }}</h5>
+        
+        <h5>Total : {{ total }}</h5>
+        <h5>Average : {{ average }}</h5>
+        <h5>
+            Grade :
+            <span class="badge bg-{{ badge_color }}">
+                {{ Grade }}
+            </span>
+        </h5>
+
+        <h5>Remark : {{ remarks }}</h5>
+
+        {% if status == "PASS" %}
+            <div class="alert alert-success mt-3">
+                PASS
+            </div>
+        {% else %}
+            <div class="alert alert-danger mt-3">
+                FAIL
+            </div>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}"
+           class="btn btn-secondary btn-custom">
+            Back
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="card custom-card">
+    <div class="card-body">
+
+        <h2 class="text-center mb-4">
+            Student Marks Calculator
+        </h2>
+
+        <form action="{{ url_for('result') }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" class="form-control" name="text" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Maths Mark</label>
+                <input type="number" class="form-control" name="number" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Science Mark</label>
+                <input type="number" class="form-control" name="number2" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">English Mark</label>
+                <input type="number" class="form-control" name="number3" required>
+            </div>
+
+            <button class="btn btn-primary btn-custom">
+                Calculate Result
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
